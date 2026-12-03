@@ -144,6 +144,8 @@ MouseArea {
             Marquee {
                 id: title
                 Layout.preferredWidth: island.titleRoom
+                Layout.preferredHeight: Math.round(island.coverSize * 0.7)
+                font.pixelSize: Math.round(island.coverSize * 0.5)
                 visible: island.titleRoom > 1
                 opacity: island.open ? 1 : 0
                 text: [player.title, player.artists].filter(x => x).join(" · ")
