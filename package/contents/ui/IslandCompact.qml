@@ -26,7 +26,8 @@ MouseArea {
     readonly property real pillHeight: Math.max(Kirigami.Units.iconSizes.small + 6, height - 4)
     readonly property real coverSize: pillHeight - 6
     readonly property bool open: hasMedia && !flashing && (containsMouse || Plasmoid.configuration.alwaysShowTitle)
-    readonly property real titleRoom: open ? Math.min(title.implicitWidth, Kirigami.Units.gridUnit * 12) : 0
+    readonly property real titleScale: Math.max(1, title.font.pixelSize / Kirigami.Units.gridUnit * 0.7)
+    readonly property real titleRoom: open ? Math.min(title.implicitWidth, Kirigami.Units.gridUnit * 12 * titleScale) : 0
     readonly property bool hasSigns: activities.inUse.length > 0 || activities.snapshot
     readonly property bool showPill: hasMedia || flashing || hasSigns || root.cardOpen || Plasmoid.configuration.showWhenNoMedia
 
