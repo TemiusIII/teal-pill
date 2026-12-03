@@ -134,12 +134,21 @@ MouseArea {
                 }
             }
 
-            Kirigami.Icon {
-                Layout.preferredWidth: Kirigami.Units.iconSizes.small
-                Layout.preferredHeight: Kirigami.Units.iconSizes.small
-                Layout.leftMargin: 4
+            Item {
+                Layout.preferredWidth: island.coverSize
+                Layout.preferredHeight: island.coverSize
                 visible: !island.hasMedia && !island.hasSigns
-                source: "view-media-track"
+
+                Kirigami.Icon {
+                    anchors.centerIn: parent
+                    // the row sits 5px left of the pill's center (3px margin on the left, 13px of
+                    // padding on the right): move the lone icon back
+                    anchors.horizontalCenterOffset: 5
+                    width: Math.round(parent.width * 0.7)
+                    height: width
+                    source: "view-media-track"
+                    fallback: "audio-x-generic"
+                }
             }
 
             Marquee {
